@@ -11,15 +11,24 @@ fn main() {
 	mut plan := fft.create_plan(signal) or { panic('failed to create FFT plan') }
 	fft.forward_fft(plan, mut signal)
 
-	mut peak_idx := 0
-	mut peak_val := 0.0
-	for i, val in signal {
-		mag := math.abs(val)
-		if mag > peak_val {
-			peak_val = mag
-			peak_idx = i
+	// Decode real-packed FFT output: DC at [0], bin k in [2k-1, 2k], Nyquist at [n-1].
+	mut peak_bin := 0
+	mut peak_mag := math.abs(signal[0])
+	for k in 1 .. n / 2 {
+		re := signal[2 * k - 1]
+		im := signal[2 * k]
+		mag := math.hypot(re, im)
+		if mag > peak_mag {
+			peak_mag = mag
+			peak_bin = k
 		}
 	}
-	assert peak_val > 1.0
-	println('FFT samples=${n}, peak bin=${peak_idx}, peak magnitude=${peak_val:.4f}')
+	nyquist_mag := math.abs(signal[n - 1])
+	if nyquist_mag > peak_mag {
+		peak_mag = nyquist_mag
+		peak_bin = n / 2
+	}
+	assert peak_bin == 4
+	assert peak_mag > 30.0
+	println('FFT samples=${n}, peak bin=${peak_bin}, peak magnitude=${peak_mag:.4f}')
 }

@@ -1,4 +1,4 @@
-FROM vlang/vlang:latest
+FROM thevlang/vlang:latest
 
 WORKDIR /workspace
 
