@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **This repository has been migrated to [github.com/Create-Vlang-App](https://github.com/Create-Vlang-App) and is now archived.**
+>
+> For actively maintained V and VSL project starters, templates, and scaffolding workflows, please visit **[Create-Vlang-App](https://github.com/Create-Vlang-App)**.
+
 # VSL &ndash; V Scientific Library (Hello World)
 
 [![CI](https://github.com/ulises-jeremias/hello-vsl/actions/workflows/ci.yml/badge.svg)](https://github.com/ulises-jeremias/hello-vsl/actions/workflows/ci.yml)
