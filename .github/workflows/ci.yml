@@ -1,0 +1,45 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up V
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+
+      - name: Install VSL
+        run: v install --git https://github.com/vlang-science/vsl
+
+      - name: Verify formatting
+        run: v fmt -verify .
+
+      - name: Run v vet
+        run: v vet .
+
+      - name: Run unit tests
+        run: v test .
+
+      - name: Run main demo
+        run: v run main.v
+
+      - name: Run examples
+        run: |
+          v run examples/linear_algebra.v
+          v run examples/fft_demo.v
+          v run examples/quaternion_demo.v
+          v run examples/plot_demo.v

@@ -1,28 +1,75 @@
-# VSL &ndash; V scientific library (Hello World)
+# VSL &ndash; V Scientific Library (Hello World)
 
+[![CI](https://github.com/ulises-jeremias/hello-vsl/actions/workflows/ci.yml/badge.svg)](https://github.com/ulises-jeremias/hello-vsl/actions/workflows/ci.yml)
 [![Discord](https://img.shields.io/discord/1527933660764831825?label=Discord&logo=discord&logoColor=white)](https://discord.gg/bR5VyATgka)
 
-This simple example is a start point for developing applications with VSL.
+Starter template and runnable examples for developing scientific computing applications with [VSL](https://github.com/vlang-science/vsl).
 
-To run this code:
+## Run Locally (without Docker)
 
-1. Install Docker
-2. Install Visual Studio Code
-3. Install the Remote Development extension for VS Code
-4. Clone <https://github.com/ulises-jeremias/hello-vsl>
-5. Create your application within a container (see gif below)
+1. Install [V](https://vlang.io/).
+2. Install VSL:
 
-Then you can select "Open Folder in Container" in VS Code (see below).
+   ```bash
+   v install --git https://github.com/vlang-science/vsl
+   ```
 
-Done. And your system will remain "clean".
+3. Clone this repository and run the demo:
+
+   ```bash
+   git clone https://github.com/ulises-jeremias/hello-vsl
+   cd hello-vsl
+   v run main.v
+   ```
+
+### Expected Output
+
+```text
+f(x) = x^(3/2)
+x = 2.0
+f'(x) = 2.121320312002221 +/- 5.006336847315164e-07
+exact = 2.121320343559643
+x = 0.0
+f'(x) = 1.6035278987061506e-08 +/- 3.3901617884853e-08
+exact = 0.0
+```
+
+Run the unit tests with:
+
+```bash
+v test .
+```
+
+### Troubleshooting
+
+- **`module 'vsl.deriv' not found`**: run `v install --git https://github.com/vlang-science/vsl` and ensure `~/.vmodules/vsl` exists.
+- **Compiler errors after updating V**: update both V (`v up`) and VSL (`v update vsl` or reinstall from `vlang-science/vsl`).
+
+## Additional Examples
+
+| Example | VSL Module | Command |
+| --- | --- | --- |
+| Sparse CSR matrix-vector product | `vsl.la` | `v run examples/linear_algebra.v` |
+| Forward FFT peak detection | `vsl.fft` | `v run examples/fft_demo.v` |
+| 3D quaternion rotation | `vsl.quaternion` | `v run examples/quaternion_demo.v` |
+| Plotly chart generation (`--show` for browser) | `vsl.plot` | `v run examples/plot_demo.v` |
+
+## Run with Docker / VS Code Dev Containers
+
+Build and run with the included `Dockerfile`:
+
+```bash
+docker build -t hello-vsl .
+docker run --rm hello-vsl
+```
+
+Or open the repository in VS Code with the **Dev Containers** extension and choose **Open Folder in Container**:
 
 ![Open in Container](static/vscode-open-in-container.gif)
 
-Our [Docker Image](https://hub.docker.com/repository/docker/vsl/vsl) also contains V and the V Tools for working with VS Code (or not). Below is a video showing the convenience of VS Code + the V tools + VSL.
-
 ![Run tests inside docker](static/hello-vsl.gif)
 
-## 👥 Contributors
+## Contributors
 
 <a href="https://github.com/ulises-jeremias/hello-vsl/contributors">
   <img src="https://contrib.rocks/image?repo=ulises-jeremias/hello-vsl"/>
